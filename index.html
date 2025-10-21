@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cectestmaker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .timer {
+      font-size: 18px;
+      color: red;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <h2>Enter Test Code to Begin</h2>
+    <input type="password" id="testCode" placeholder="Enter Test Code">
+    <br><br>
+    <button onclick="startExam()">Start Exam</button>
+  </div>
+
+  <script>
+    const TEST_CODE = "cectest123";
+
+    const unit1 = [
+      {q:"1. What is the best indicator that you have successfully assembled a computer?", options:["a. You are able to close the system case cover.","b. All wires are connected and the lights blink when turned on.","c. There is a beeping sound as you turn it on.","d. The PC is able to boot up to the BIOS."]},
+      {q:"2. These are the most common ports used by monitors to produce best video qualities EXCEPT FOR", options:["a. HDMI","b. DVI","c. RPS","d. VGA"]},
+      {q:"3. These are the most necessary peripherals you should connect to your system unit to be able to run the computer easily.", options:["a. Speakers, Printer","b. Keyboard, Mouse, Monitor","c. Joystick, Headphones, Speakers","d. Scanner, Mouse, Webcam"]},
+      {q:"4. When these are being installed in their slots, you should push these down properly to align it to the slots until you hear a click when the tabs lock.", options:["a. CPU Fan","b. Central Processing Unit","c. Random Access Memory","d. Power Supply Unit"]},
+      {q:"5. When wearing the anti-static wrist wrap, where should the other end (aside from the wrist) should you clip the wrap onto?", options:["a. Unpainted part of the case","b. Standoffs of the case","c. Any screw","d. I/O Bezel Plate"]}
+    ];
+
+    const unit2 = [
+      {q:"1. It is a layer of software used to manage computer resources.", options:["a. Program Applications","b. Device Drivers","c. Operating System","d. BIOS"]},
+      {q:"2. These are small software programs that help the operating system use the hardware devices.", options:["a. Drivers","b. BIOS","c. Windows","d. Operating Systems"]},
+      {q:"3. These are several ways in installing device drivers EXCEPT FOR:", options:["a. Driver Update through Device Manager","b. None","c. Manufacturer's DVD Installer","d. Downloading drivers online","e. Driverpack Solution"]},
+      {q:"4. Booting is a startup sequence that launches the operating system of a computer when it is turned off.", options:["a. USB","b. Flash Drive","c. Random Access Memory","d. Hard Drive"]},
+      {q:"5. The following are operating systems EXCEPT FOR", options:["a. Reaver","b. MAC OS","c. Linux","d. Windows"]},
+      {q:"6. Which of the following is a FREE operating system?", options:["a. MAC OS","b. Linux","c. Reaver","d. Windows"]}
+    ];
+
+    let currentQuestion = 0;
+    let currentUnit = 1;
+    let timer;
+    let timeLeft = 20;
+
+    function startExam() {
+      const input = document.getElementById("testCode").value;
+      if (input === TEST_CODE) {
+        showQuestion();
+      } else {
+        alert("Incorrect Test Code!");
+      }
+    }
+
+    function showQuestion() {
+      const container = document.getElementById("container");
+      const questions = currentUnit === 1 ? unit1 : unit2;
+      if (currentQuestion < questions.length) {
+        const q = questions[currentQuestion];
+        container.innerHTML = `
+          <div class='timer'>Time left: <span id="time">${timeLeft}</span> sec</div>
+          <div class='question'>${q.q}</div>
+          ${q.options.map(o=>`<div><input type='radio' name='answer'> ${o}</div>`).join("")}
+          <button onclick='nextQuestion()'>Next</button>
+        `;
+        startTimer();
+      } else if (currentUnit === 1) {
+        currentUnit = 2;
+        currentQuestion = 0;
+        alert("Proceeding to Unit Test 2");
+        showQuestion();
+      } else {
+        container.innerHTML = `<h2>Exam Finished</h2><p>Thank you for taking the test.</p>`;
+      }
+    }
+
+    function startTimer() {
+      timeLeft = 20;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) nextQuestion();
+      }, 1000);
+    }
+
+    function nextQuestion() {
+      clearInterval(timer);
+      currentQuestion++;
+      showQuestion();
+    }
+  </script>
+</body>
+</html>
